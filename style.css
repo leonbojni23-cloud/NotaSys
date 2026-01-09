@@ -1,0 +1,492 @@
+/* =====================================================
+   RESET
+===================================================== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root{
+  --bg: #0b1220;
+  --surface: #0f1a31;
+  --card: rgba(255,255,255,0.08);
+  --card2: rgba(255,255,255,0.12);
+  --border: rgba(255,255,255,0.14);
+  --text: #e9eef7;
+  --muted: rgba(233,238,247,0.75);
+  --primary: #5aa7ff;
+  --primary2: #7ad3ff;
+  --danger: #ff5a6f;
+  --shadow: 0 22px 50px rgba(0,0,0,0.35);
+  --radius: 18px;
+}
+
+body{
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f2f4f8;
+  color: #1b2230;
+  line-height: 1.6;
+}
+
+/* =====================================================
+   TOP NAV (MENU)
+===================================================== */
+#topNav{
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(10px);
+  background: rgba(255,255,255,0.75);
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 18px;
+}
+
+.brand{
+  font-weight: 900;
+  letter-spacing: 0.4px;
+}
+
+.nav-links{
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.nav-links a{
+  text-decoration: none;
+  color: #152038;
+  font-weight: 700;
+  padding: 8px 10px;
+  border-radius: 10px;
+  transition: background .2s, transform .08s;
+}
+
+.nav-links a:hover{
+  background: rgba(0,0,0,0.06);
+}
+
+.nav-btn{
+  text-decoration: none;
+  font-weight: 900;
+  background: #1e90ff;
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 999px;
+  display: inline-block;
+  transition: opacity .2s, transform .08s;
+}
+.nav-btn:hover{ opacity: .92; }
+.nav-btn:active{ transform: scale(0.98); }
+
+/* dropdown submenu */
+.has-submenu{ position: relative; }
+.submenu{
+  list-style: none;
+  position: absolute;
+  top: 44px;
+  left: 0;
+  min-width: 220px;
+  background: rgba(255,255,255,0.96);
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+  padding: 8px;
+  display: none;
+}
+
+.submenu li a{
+  display: block;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+.has-submenu:hover .submenu{ display: block; }
+
+/* =====================================================
+   HERO (BACKGROUND I BUKUR)
+===================================================== */
+.hero{
+  position: relative;
+  min-height: 78vh;
+  display: grid;
+  place-items: center;
+  padding: 50px 18px;
+  overflow: hidden;
+  background:
+    radial-gradient(1000px 600px at 10% 10%, rgba(90,167,255,0.55), transparent 60%),
+    radial-gradient(900px 600px at 90% 20%, rgba(122,211,255,0.45), transparent 60%),
+    radial-gradient(900px 600px at 40% 110%, rgba(255,90,111,0.22), transparent 60%),
+    linear-gradient(180deg, var(--bg), #071022);
+  color: var(--text);
+}
+
+.hero-overlay{
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(800px 400px at 50% 0%, rgba(255,255,255,0.08), transparent 60%),
+    linear-gradient(180deg, rgba(0,0,0,0.0), rgba(0,0,0,0.35));
+  pointer-events: none;
+}
+
+.hero-content{
+  position: relative;
+  max-width: 1100px;
+  width: 100%;
+  padding: 18px;
+}
+
+.hero h1{
+  font-size: clamp(28px, 4vw, 44px);
+  margin-bottom: 10px;
+  letter-spacing: 0.2px;
+}
+
+.hero-sub{
+  color: var(--muted);
+  font-size: 16px;
+  max-width: 720px;
+  margin-bottom: 22px;
+}
+
+.hero-cards{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0 24px;
+}
+
+.mini-card{
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: var(--shadow);
+}
+
+.mini-card h3{
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.mini-card p{
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.hero-actions{
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.btn{
+  border: none;
+  cursor: pointer;
+  font-weight: 900;
+  border-radius: 999px;
+  padding: 12px 18px;
+  text-decoration: none;
+  display: inline-block;
+  transition: opacity .2s, transform .08s, box-shadow .2s;
+}
+
+.btn:active{ transform: scale(0.98); }
+
+.btn.primary{
+  background: linear-gradient(135deg, var(--primary), var(--primary2));
+  color: #071022;
+  box-shadow: 0 18px 40px rgba(90,167,255,0.25);
+}
+
+.btn.secondary{
+  background: rgba(255,255,255,0.12);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.btn.full{ width: 100%; text-align: center; }
+
+.hero-foot{
+  margin-top: 18px;
+  color: rgba(233,238,247,0.72);
+  font-size: 13px;
+}
+
+/* =====================================================
+   SECTIONS (Info / HowTo / About / Contact)
+===================================================== */
+.section{
+  padding: 60px 18px;
+  background: #f2f4f8;
+}
+
+.section.alt{
+  background: #eaf0f8;
+}
+
+.section-inner{
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section h2{
+  font-size: 26px;
+  margin-bottom: 18px;
+}
+
+.grid-3{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.grid-2{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.box{
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: 0 16px 30px rgba(0,0,0,0.08);
+  border: 1px solid rgba(0,0,0,0.06);
+}
+
+.box h3{ margin-bottom: 8px; }
+
+.box ul{
+  padding-left: 18px;
+  margin-top: 8px;
+}
+
+.steps{
+  padding-left: 18px;
+}
+
+.muted{ color: rgba(0,0,0,0.6); }
+
+/* =====================================================
+   LOGIN WRAP (Role + Form)
+===================================================== */
+.login-wrap{
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.role-card, .login-card{
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: 0 16px 30px rgba(0,0,0,0.08);
+  border: 1px solid rgba(0,0,0,0.06);
+}
+
+.role-choices{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin: 12px 0 8px;
+}
+
+.role-option{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(0,0,0,0.08);
+  background: rgba(0,0,0,0.02);
+  cursor: pointer;
+  font-weight: 900;
+}
+
+.role-option input{
+  width: 18px;
+  height: 18px;
+}
+
+.hint, .mini-note{
+  margin-top: 10px;
+  font-size: 13px;
+  color: rgba(0,0,0,0.65);
+}
+
+/* form fields */
+input, select{
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,0.15);
+  margin: 8px 0 14px;
+  font-size: 14px;
+  transition: box-shadow .2s, border-color .2s;
+}
+
+input:focus, select:focus{
+  outline: none;
+  border-color: #1e90ff;
+  box-shadow: 0 0 0 4px rgba(30,144,255,0.18);
+}
+
+input[readonly]{
+  background: rgba(0,0,0,0.06);
+}
+
+/* =====================================================
+   PANELS (Admin / Teacher) + SIDEBAR
+===================================================== */
+.panel-header{
+  max-width: 1100px;
+  margin: 30px auto 0;
+  padding: 18px;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, #1e90ff, #6fb7ff);
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+}
+
+.panel-header .muted{
+  color: rgba(255,255,255,0.85);
+}
+
+.btn.danger{
+  background: #fff;
+  color: #1e90ff;
+}
+
+.panel-layout{
+  max-width: 1100px;
+  margin: 16px auto 0;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 16px;
+  padding: 0 18px 40px;
+}
+
+.sidebar{
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: 0 16px 30px rgba(0,0,0,0.08);
+  border: 1px solid rgba(0,0,0,0.06);
+  position: sticky;
+  top: 78px;
+  height: fit-content;
+}
+
+.sidebar h3{
+  margin-bottom: 10px;
+}
+
+.side-menu{
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.side-menu a{
+  display: block;
+  text-decoration: none;
+  font-weight: 900;
+  color: #152038;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(0,0,0,0.03);
+  border: 1px solid rgba(0,0,0,0.06);
+  transition: background .2s, transform .08s;
+}
+
+.side-menu a:hover{
+  background: rgba(30,144,255,0.12);
+}
+
+.panel-content{
+  display: grid;
+  gap: 14px;
+}
+
+/* cards inside panels */
+.card{
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: 0 16px 30px rgba(0,0,0,0.08);
+  border: 1px solid rgba(0,0,0,0.06);
+}
+
+.list{
+  list-style: none;
+  margin-top: 10px;
+  display: grid;
+  gap: 8px;
+  padding: 0;
+}
+
+.list li{
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(0,0,0,0.03);
+  border: 1px solid rgba(0,0,0,0.06);
+  font-weight: 700;
+}
+
+/* Tables */
+.table-wrap{ overflow-x: auto; }
+.table{
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.table th{
+  background: rgba(0,0,0,0.05);
+  text-align: left;
+  padding: 12px;
+  font-weight: 900;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+
+.table td{
+  padding: 12px;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+footer{
+  text-align: center;
+  padding: 36px 18px;
+  background: #0b1220;
+  color: rgba(233,238,247,0.85);
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+@media (max-width: 900px){
+  .hero-cards{ grid-template-columns: 1fr; }
+  .grid-3{ grid-template-columns: 1fr; }
+  .grid-2{ grid-template-columns: 1fr; }
+  .login-wrap{ grid-template-columns: 1fr; }
+  .panel-layout{ grid-template-columns: 1fr; }
+  .sidebar{ position: relative; top: 0; }
+  .nav-links{ display: none; } /* mobile: thjesht */
+}

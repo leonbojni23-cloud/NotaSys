@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sistemi i Menaxhimit të Notave</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ===================== TOP NAV (MENU) ===================== -->
+<nav id="topNav">
+  <div class="nav-left">
+    <span class="brand">📘 NotaSys</span>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="#home" id="navHome">Kryefaqja</a></li>
+
+    <li class="has-submenu">
+      <a href="#features" id="navFeatures">Opsione ▾</a>
+      <ul class="submenu">
+        <li><a href="#about">Rreth aplikacionit</a></li>
+        <li><a href="#security">Siguria & rolet</a></li>
+        <li><a href="#howto">Si përdoret</a></li>
+      </ul>
+    </li>
+
+    <li class="has-submenu">
+      <a href="#panels" id="navPanels">Panele ▾</a>
+      <ul class="submenu">
+        <li><a href="#login">Hyr (Admin/Mësues)</a></li>
+        <li><a href="#admin-panel">Panel Admin</a></li>
+        <li><a href="#teacher-app">Panel Mësues</a></li>
+      </ul>
+    </li>
+
+    <li><a href="#contact" id="navContact">Kontakt</a></li>
+  </ul>
+
+  <div class="nav-right">
+    <a class="nav-btn" href="#login">Hyr në sistem</a>
+  </div>
+</nav>
+
+<!-- ===================== HOME / HERO ===================== -->
+<header id="home" class="hero">
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <h1>📊 Sistemi i Menaxhimit të Notave</h1>
+    <p class="hero-sub">
+      Menaxho klasat, nxënësit dhe notat në mënyrë të organizuar dhe të sigurt.
+    </p>
+
+    <div class="hero-cards">
+      <div class="mini-card">
+        <h3>🔐 Siguri</h3>
+        <p>Hyrje me role: Admin & Mësues</p>
+      </div>
+      <div class="mini-card">
+        <h3>💾 Ruajtje</h3>
+        <p>Të dhënat ruhen automatikisht në pajisje</p>
+      </div>
+      <div class="mini-card">
+        <h3>📈 Statistika</h3>
+        <p>Mesatare, modë, shpërndarje (me JS)</p>
+      </div>
+    </div>
+
+    <div class="hero-actions">
+      <a href="#login" class="btn primary">Hyr tani</a>
+      <a href="#about" class="btn secondary">Më shumë info</a>
+    </div>
+
+    <p class="hero-foot">
+      Punuar nga <strong>Mine Xhediku</strong> • <span id="todayDate">Data: --/--/----</span>
+    </p>
+  </div>
+</header>
+
+<!-- ===================== FEATURES / INFO ===================== -->
+<section id="features" class="section">
+  <div class="section-inner">
+    <h2>✨ Opsionet kryesore</h2>
+    <div class="grid-3">
+      <div class="box">
+        <h3>🏫 Klasat</h3>
+        <p>Krijo dhe menaxho klasa të ndryshme.</p>
+      </div>
+      <div class="box">
+        <h3>👨‍🎓 Nxënësit</h3>
+        <p>Shto nxënës dhe organizoji sipas klasës.</p>
+      </div>
+      <div class="box">
+        <h3>🧾 Notat</h3>
+        <p>Shto nota dhe shfaq statistika për klasën.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="security" class="section alt">
+  <div class="section-inner">
+    <h2>🛡 Siguria & rolet</h2>
+    <div class="grid-2">
+      <div class="box">
+        <h3>Admin</h3>
+        <ul>
+          <li>Krijon përdorues të rinj</li>
+          <li>Vendos role (Admin/Mësues)</li>
+          <li>Kontrollon aksesin</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Mësues</h3>
+        <ul>
+          <li>Menaxhon klasa</li>
+          <li>Menaxhon nxënës</li>
+          <li>Shton nota & statistika</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="howto" class="section">
+  <div class="section-inner">
+    <h2>🧠 Si përdoret</h2>
+    <ol class="steps">
+      <li>Zgjidh rolin: Admin ose Mësues</li>
+      <li>Hyr me username + password</li>
+      <li>Përdor menunë për të kaluar te seksionet</li>
+      <li>Shto klasa, nxënës, nota dhe shiko statistika</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===================== LOGIN (ROLE SELECT) ===================== -->
+<section id="login" class="section alt">
+  <div class="section-inner">
+    <h2>🔐 Hyr në sistem</h2>
+    <p class="muted">
+      Zgjidh rolin dhe pastaj fut username/password. (Pa emra në faqe, vetëm role.)
+    </p>
+
+    <div class="login-wrap">
+      <!-- Role select -->
+      <div class="role-card">
+        <h3>🎭 Zgjidh rolin</h3>
+
+        <div class="role-choices" role="group" aria-label="Roli">
+          <label class="role-option">
+            <input type="radio" name="rolePick" id="roleAdmin" value="admin" checked>
+            <span>🛠 Admin</span>
+          </label>
+
+          <label class="role-option">
+            <input type="radio" name="rolePick" id="roleTeacher" value="teacher">
+            <span>📚 Mësues</span>
+          </label>
+        </div>
+
+        <p class="hint">Pas login, do dërgohesh automatikisht te paneli përkatës.</p>
+      </div>
+
+      <!-- Login form -->
+      <div class="login-card">
+        <h3>🔑 Kredencialet</h3>
+
+        <form id="loginForm">
+          <label>Username</label>
+          <input id="loginUsername" type="text" placeholder="p.sh. admin ose emer.mbiemer" />
+
+          <label>Password</label>
+          <input id="loginPassword" type="password" placeholder="********" />
+
+          <button type="submit" class="btn primary full">Hyr</button>
+
+          <p class="mini-note">
+            Nëse nuk ke llogari, kërko Adminit të ta krijojë.
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ADMIN PANEL ===================== -->
+<section id="admin-panel" style="display:none;">
+  <header class="panel-header">
+    <div>
+      <h1>🛠 Panel Admin</h1>
+      <p class="muted">Krijo përdorues dhe menaxho aksesin.</p>
+    </div>
+    <button id="adminLogoutBtn" type="button" class="btn danger">Dil</button>
+  </header>
+
+  <div class="panel-layout">
+    <!-- Sidebar Menu -->
+    <aside class="sidebar">
+      <h3>📌 Menu Admin</h3>
+      <ul class="side-menu">
+        <li><a href="#adminUsers">👥 Përdoruesit</a></li>
+        <li><a href="#adminCreate">➕ Krijo përdorues</a></li>
+        <li><a href="#adminInfo">ℹ️ Info</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main content -->
+    <main class="panel-content">
+      <section id="adminCreate" class="card">
+        <h2>➕ Krijo përdorues të ri</h2>
+
+        <form id="adminCreateUserForm">
+          <label>Emri i plotë</label>
+          <input id="newFullName" type="text" placeholder="p.sh. Klevis Jata" />
+
+          <label>Username (Auto)</label>
+          <input id="newUsernameAuto" type="text" placeholder="emer.mbiemer" readonly />
+
+          <label>Password</label>
+          <input id="newUserPassword" type="password" placeholder="minimum 4 karaktere" />
+
+          <label>Roli</label>
+          <select id="newUserRole">
+            <option value="teacher">Mësues</option>
+            <option value="admin">Admin</option>
+          </select>
+
+          <button type="submit" class="btn primary">Krijo</button>
+        </form>
+      </section>
+
+      <section id="adminUsers" class="card">
+        <h2>👥 Lista e përdoruesve</h2>
+
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Emri</th>
+                <th>Username</th>
+                <th>Roli</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody">
+              <tr><td colspan="3" class="muted">Nuk ka përdorues ende.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="adminInfo" class="card">
+        <h2>ℹ️ Info</h2>
+        <p>
+          Ky panel përdoret vetëm nga Admini për të krijuar përdorues (mësues) dhe për të kontrolluar aksesin.
+        </p>
+      </section>
+    </main>
+  </div>
+</section>
+
+<!-- ===================== TEACHER APP ===================== -->
+<section id="teacher-app" style="display:none;">
+  <header class="panel-header">
+    <div>
+      <h1>📚 Panel Mësues</h1>
+      <p class="muted" id="teacherGreeting">Mirëdita, <strong>Mësues</strong></p>
+    </div>
+    <button id="teacherLogoutBtn" type="button" class="btn danger">Dil</button>
+  </header>
+
+  <div class="panel-layout">
+    <!-- Sidebar Menu -->
+    <aside class="sidebar">
+      <h3>📌 Menu Mësues</h3>
+      <ul class="side-menu">
+        <li><a href="#tClasses">🏫 Klasat</a></li>
+        <li><a href="#tStudents">👨‍🎓 Nxënësit</a></li>
+        <li><a href="#tGrades">🧾 Notat</a></li>
+        <li><a href="#tStats">📊 Statistika</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main content -->
+    <main class="panel-content">
+
+      <section id="tClasses" class="card">
+        <h2>🏫 Menaxhimi i Klasave</h2>
+
+        <label>Emri i klasës</label>
+        <input id="className" type="text" placeholder="p.sh. 10A" />
+        <button id="btnAddClass" type="button" class="btn primary">Shto klasë</button>
+
+        <ul id="classList" class="list"></ul>
+      </section>
+
+      <section id="tStudents" class="card">
+        <h2>👨‍🎓 Menaxhimi i Nxënësve</h2>
+
+        <label>Zgjidh klasën</label>
+        <select id="classSelectStudent"></select>
+
+        <label>Emri i nxënësit</label>
+        <input id="studentName" type="text" placeholder="Emër Mbiemër" />
+        <button id="btnAddStudent" type="button" class="btn primary">Shto nxënës</button>
+
+        <ul id="studentList" class="list"></ul>
+      </section>
+
+      <section id="tGrades" class="card">
+        <h2>🧾 Menaxhimi i Notave</h2>
+
+        <label>Zgjidh klasën</label>
+        <select id="classSelectGrade"></select>
+
+        <label>Zgjidh nxënësin</label>
+        <select id="studentSelectGrade"></select>
+
+        <label>Nota (4–10)</label>
+        <input id="gradeValue" type="number" min="4" max="10" placeholder="8" />
+        <button id="btnAddGrade" type="button" class="btn primary">Shto notë</button>
+
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Nota</th>
+              </tr>
+            </thead>
+            <tbody id="gradesBody">
+              <tr><td colspan="2" class="muted">Zgjidh një nxënës për të parë notat.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="tStats" class="card">
+        <h2>📊 Statistika</h2>
+
+        <ul id="statsList" class="list">
+          <li>Mesatarja: -</li>
+          <li>Moda: -</li>
+          <li>Numri i notave: 0</li>
+        </ul>
+
+        <p class="muted">(Grafikët do shtohen me JavaScript.)</p>
+      </section>
+
+    </main>
+  </div>
+</section>
+
+<!-- ===================== ABOUT / CONTACT ===================== -->
+<section id="about" class="section">
+  <div class="section-inner">
+    <h2>ℹ️ Rreth aplikacionit</h2>
+    <p>
+      Aplikacion për menaxhimin e notave me role. I dizajnuar për përdorim të thjeshtë dhe të sigurt.
+    </p>
+  </div>
+</section>
+
+<section id="contact" class="section alt">
+  <div class="section-inner">
+    <h2>📩 Kontakt</h2>
+    <p>© 2026 – Punuar nga <strong>Mine Xhediku</strong></p>
+  </div>
+</section>
+
+<!-- JS -->
+<script src="script.js"></script>
+</body>
+</html>
